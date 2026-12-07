@@ -64,7 +64,7 @@ api
 
   .catch(console.error);
 
-api.getAppInfo().then(([cards]) => {
+api.getAppInfo().then(([cards, userData]) => {
   cards.forEach((item) => {
     const cardElement = getCardElement(item);
     cardsList.append(cardElement);
@@ -112,9 +112,9 @@ const captionEl = document.querySelector(".modal__caption");
 
 // *** Edit Avatar Elements ***
 const avatarModal = document.querySelector("#avatar-modal");
-const avatarForm = avatarModal.querySelector(".modal__container");
-const avatarSubmitBtn = newPostModal.querySelector(".modal__button");
-const avatarModalCloseBtn = previewModal.querySelector(".modal__close-btn");
+const avatarForm = avatarModal.querySelector(".modal__form"); // previously (".edit-avatar-form")
+const avatarBtn = newPostModal.querySelector(".modal__button");
+const avatarCloseBtn = avatarModal.querySelector(".modal__close-btn");
 
 function getCardElement(data) {
   const cardElement = cardTemplate.cloneNode(true);
@@ -208,9 +208,9 @@ newPostCloseBtn.addEventListener("click", function () {
 
 // FINISH SETTING UP AVATAR MODAL BUTTONS
 // ****Edit avatar functions****
-editAvatar.addEventListener("click", function () {
-  addPostForm.reset();
-  openModal(editAvatar);
+avatarBtn.addEventListener("click", function () {
+  avatarForm.reset();
+  openModal(avatarModal);
 });
 
 function handleEditProfileSubmit(evt) {
